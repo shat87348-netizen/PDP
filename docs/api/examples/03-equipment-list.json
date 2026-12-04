@@ -1,0 +1,72 @@
+{
+  "title": "List equipment (today's availability and bookings)",
+  "request": {
+    "method": "GET",
+    "path": "/api/equipment"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "Device A",
+        "name": "Device A",
+        "inAutoAllocationPool": true,
+        "status": "available",
+        "bookedToday": [
+          "A-1"
+        ]
+      },
+      {
+        "id": "Device B",
+        "name": "Device B",
+        "inAutoAllocationPool": true,
+        "status": "available",
+        "bookedToday": [
+          "B-1"
+        ]
+      },
+      {
+        "id": "Device C",
+        "name": "Device C",
+        "inAutoAllocationPool": true,
+        "status": "available",
+        "bookedToday": []
+      },
+      {
+        "id": "Device D",
+        "name": "Device D",
+        "inAutoAllocationPool": false,
+        "status": "available",
+        "bookedToday": []
+      },
+      {
+        "id": "Device E",
+        "name": "Device E",
+        "inAutoAllocationPool": false,
+        "status": "available",
+        "bookedToday": []
+      },
+      {
+        "id": "Device F",
+        "name": "Device F",
+        "inAutoAllocationPool": false,
+        "status": "available",
+        "bookedToday": []
+      },
+      {
+        "id": "Device G",
+        "name": "Device G",
+        "inAutoAllocationPool": false,
+        "status": "available",
+        "bookedToday": []
+      },
+      {
+        "id": "Device H",
+        "name": "Device H",
+        "inAutoAllocationPool": false,
+        "status": "available",
+        "bookedToday": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "422 - the line cannot take that command",
+  "request": {
+    "method": "POST",
+    "path": "/api/execution/lines/execution%3A2026-11-12%3AA-1/commands",
+    "body": {
+      "action": "start"
+    }
+  },
+  "response": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "COMMAND_REJECTED",
+        "message": "The line has changed. Check its state and try again."
+      }
+    }
+  }
+}

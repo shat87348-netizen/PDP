@@ -1,0 +1,36 @@
+{
+  "title": "Get one task (prerequisites not saved yet)",
+  "request": {
+    "method": "GET",
+    "path": "/api/tasks/A-4"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "A-4",
+      "satelliteId": "sat-a",
+      "name": "Solar array deployment",
+      "plannedHours": 9,
+      "plannedWorkHours": 9,
+      "scheduledWorkHours": 9,
+      "predecessors": [],
+      "relationsConfigured": false,
+      "status": "pending_arrangement",
+      "arranged": false,
+      "requestedDate": null,
+      "equipment": null,
+      "segments": [],
+      "start": null,
+      "end": null,
+      "milestone": null,
+      "planningIssue": null,
+      "repeatOf": null,
+      "executionLineId": null,
+      "executionLineState": null,
+      "monitorLineId": null,
+      "feedback": null,
+      "createdAt": "2026-11-12T01:00:00.000Z",
+      "version": 1
+    }
+  }
+}

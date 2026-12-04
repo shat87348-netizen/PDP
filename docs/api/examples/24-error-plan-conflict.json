@@ -1,0 +1,22 @@
+{
+  "title": "409 - the published plan moved on",
+  "request": {
+    "method": "POST",
+    "path": "/api/plans/published",
+    "body": {
+      "baseVersion": 1
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "VERSION_CONFLICT",
+        "message": "The published plan is at version 2, not 1. Reload and try again.",
+        "details": {
+          "currentVersion": 2
+        }
+      }
+    }
+  }
+}

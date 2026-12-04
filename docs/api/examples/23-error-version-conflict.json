@@ -1,0 +1,23 @@
+{
+  "title": "409 - someone else changed the task",
+  "request": {
+    "method": "PUT",
+    "path": "/api/tasks/C-1/relations",
+    "body": {
+      "expectedVersion": 1,
+      "predecessors": []
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "VERSION_CONFLICT",
+        "message": "Task C-1 was changed by someone else (current version 3, you sent 1). Reload it and try again.",
+        "details": {
+          "currentVersion": 3
+        }
+      }
+    }
+  }
+}

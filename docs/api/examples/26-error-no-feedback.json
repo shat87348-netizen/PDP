@@ -1,0 +1,16 @@
+{
+  "title": "404 - no report yet",
+  "request": {
+    "method": "GET",
+    "path": "/api/feedback?taskId=A-2"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NO_FEEDBACK",
+        "message": "Task A-2 has no downstream report yet"
+      }
+    }
+  }
+}

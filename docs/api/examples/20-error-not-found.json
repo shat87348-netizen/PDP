@@ -1,0 +1,16 @@
+{
+  "title": "404 - unknown task",
+  "request": {
+    "method": "GET",
+    "path": "/api/tasks/Z-9"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Task Z-9 was not found"
+      }
+    }
+  }
+}

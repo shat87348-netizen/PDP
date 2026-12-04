@@ -1,0 +1,26 @@
+{
+  "title": "422 - a business rule rejects the change",
+  "request": {
+    "method": "PUT",
+    "path": "/api/tasks/C-1/schedule",
+    "body": {
+      "expectedVersion": 3,
+      "equipment": "Device E",
+      "segments": [
+        {
+          "start": "2026-11-16T09:15:00+08:00",
+          "end": "2026-11-16T18:00:00+08:00"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "RULE_VIOLATION",
+        "message": "Timestamps must be on a 30-minute boundary (:00 or :30, no seconds)"
+      }
+    }
+  }
+}

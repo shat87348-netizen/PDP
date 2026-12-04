@@ -1,0 +1,17 @@
+{
+  "title": "Get the scheduling strategy",
+  "request": {
+    "method": "GET",
+    "path": "/api/strategy"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "nodeOverdueDays": 3,
+      "taskBufferDays": 1,
+      "skipHolidays": true,
+      "workStart": "09:00",
+      "workEnd": "18:00"
+    }
+  }
+}

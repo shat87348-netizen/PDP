@@ -1,0 +1,44 @@
+{
+  "title": "Create a task",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "body": {
+      "satelliteId": "sat-c",
+      "name": "Battery test",
+      "plannedHours": 27
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Location": "/api/tasks/C-1"
+    },
+    "body": {
+      "id": "C-1",
+      "satelliteId": "sat-c",
+      "name": "Battery test",
+      "plannedHours": 27,
+      "plannedWorkHours": 27,
+      "scheduledWorkHours": 27,
+      "predecessors": [],
+      "relationsConfigured": false,
+      "status": "pending_arrangement",
+      "arranged": false,
+      "requestedDate": null,
+      "equipment": null,
+      "segments": [],
+      "start": null,
+      "end": null,
+      "milestone": null,
+      "planningIssue": null,
+      "repeatOf": null,
+      "executionLineId": null,
+      "executionLineState": null,
+      "monitorLineId": null,
+      "feedback": null,
+      "createdAt": "2026-11-12T01:00:00.000Z",
+      "version": 1
+    }
+  }
+}

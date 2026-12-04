@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*
+ * A flat look: no rounded corners and no shadows anywhere, including inside Nuxt UI's own components (buttons, inputs, badges,
+ * dialogs, menus, switches, the round color swatches). Nuxt UI's radius setting goes to zero, and everything else is forced flat.
+ * Rings are kept on purpose: Nuxt UI draws input borders and the "selected" outline of a block with them, so only the drop
+ * shadow part of a box-shadow is switched off, not the ring part.
+ */
+:root { --ui-radius: 0rem; }
+*, *::before, *::after {
+  border-radius: 0 !important;
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-inset-shadow: 0 0 #0000 !important;
+  text-shadow: none !important;
+}
+[class*="drop-shadow"] { filter: none !important; }
+
+/*
+ * Scroll bars of the charts (planning board, monitor month and day views, workbench, equipment, Gantt) are always visible. On a Mac
+ * the system draws thin "overlay" bars that only appear while scrolling or hovering; styling the bar makes the browser draw it as a
+ * normal bar that stays on screen, so the user can always see that a chart scrolls and where they are in it.
+ */
+.scroll-visible::-webkit-scrollbar { height: 12px; width: 12px; }
+.scroll-visible::-webkit-scrollbar-track { background: var(--ui-bg-elevated); }
+.scroll-visible::-webkit-scrollbar-thumb { background: var(--ui-border-accented); border: 3px solid var(--ui-bg-elevated); min-width: 40px; min-height: 40px; }
+.scroll-visible::-webkit-scrollbar-thumb:hover { background: var(--ui-text-muted); }
+.scroll-visible::-webkit-scrollbar-corner { background: var(--ui-bg-elevated); }
+/* Browsers without ::-webkit-scrollbar (Firefox) use the standard properties instead. */
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-visible { scrollbar-width: auto; scrollbar-color: var(--ui-border-accented) var(--ui-bg-elevated); }
+}
+
+/*
+ * Text is never selected by dragging: dragging is for moving, zooming and drawing boxes, and a stray selection of the surrounding text
+ * looked broken. Only what is typed into (inputs, text areas) and the real-time log, which people copy from, can be selected.
+ */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable="true"], [data-selectable] { -webkit-user-select: text; user-select: text; }

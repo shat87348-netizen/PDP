@@ -1,0 +1,59 @@
+{
+  "title": "Set device and occupied intervals",
+  "request": {
+    "method": "PUT",
+    "path": "/api/tasks/C-1/schedule",
+    "body": {
+      "expectedVersion": 2,
+      "equipment": "Device E",
+      "segments": [
+        {
+          "start": "2026-11-16T09:00:00+08:00",
+          "end": "2026-11-16T18:00:00+08:00"
+        },
+        {
+          "start": "2026-11-17T09:00:00+08:00",
+          "end": "2026-11-17T18:00:00+08:00"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "C-1",
+      "satelliteId": "sat-c",
+      "name": "Battery test",
+      "plannedHours": 27,
+      "plannedWorkHours": 27,
+      "scheduledWorkHours": 18,
+      "predecessors": [],
+      "relationsConfigured": true,
+      "status": "pending_dispatch",
+      "arranged": true,
+      "requestedDate": null,
+      "equipment": "Device E",
+      "segments": [
+        {
+          "start": "2026-11-16T09:00:00+08:00",
+          "end": "2026-11-16T18:00:00+08:00"
+        },
+        {
+          "start": "2026-11-17T09:00:00+08:00",
+          "end": "2026-11-17T18:00:00+08:00"
+        }
+      ],
+      "start": "2026-11-16T09:00:00+08:00",
+      "end": "2026-11-17T18:00:00+08:00",
+      "milestone": null,
+      "planningIssue": null,
+      "repeatOf": null,
+      "executionLineId": null,
+      "executionLineState": null,
+      "monitorLineId": null,
+      "feedback": null,
+      "createdAt": "2026-11-12T01:00:00.000Z",
+      "version": 3
+    }
+  }
+}

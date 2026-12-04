@@ -1,0 +1,24 @@
+{
+  "title": "400 - malformed request",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "body": {
+      "satelliteId": "sat-c",
+      "name": "",
+      "plannedHours": 27
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "name is required",
+        "details": {
+          "field": "name"
+        }
+      }
+    }
+  }
+}

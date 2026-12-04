@@ -1,0 +1,11 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+.env
+.env.*
+!.env.example
+!.env.sample
+.DS_Store
+*.log

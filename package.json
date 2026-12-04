@@ -1,0 +1,30 @@
+{
+  "name": "task-planning-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NUXT_BACKEND_URL=${NUXT_BACKEND_URL:-http://10.0.0.2:8050} NUXT_PUBLIC_BACKEND_ENABLED=true NUXT_BACKEND_DEV_TOKEN= NUXT_BACKEND_DEBUG=${NUXT_BACKEND_DEBUG:-1} nuxt dev --host 0.0.0.0 --port 3003",
+    "dev:token": "NUXT_BACKEND_URL=${NUXT_BACKEND_URL:-http://10.0.0.2:8050} NUXT_PUBLIC_BACKEND_ENABLED=true NUXT_BACKEND_DEV_TOKEN=dev NUXT_BACKEND_DEBUG=${NUXT_BACKEND_DEBUG:-1} nuxt dev --host 0.0.0.0 --port 3003",
+    "build": "nuxt build",
+    "preview": "nuxt preview --port 3003",
+    "start": "PORT=3003 node .output/server/index.mjs",
+    "check": "node scripts/check.ts",
+    "check:backend": "node scripts/check-backend.ts",
+    "check:i18n": "node scripts/check-i18n.ts",
+    "probe:backend": "node scripts/probe-backend.ts",
+    "probe:writes": "node scripts/probe-writes.ts",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.0",
+    "@nuxt/ui": "^4.12.0",
+    "nuxt": "^4.6.4",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^5.9.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

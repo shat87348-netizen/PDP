@@ -1,0 +1,343 @@
+{
+  "title": "Published plan (monitoring snapshot)",
+  "request": {
+    "method": "GET",
+    "path": "/api/plans/published"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "version": 1,
+      "savedAt": "2026-11-12T01:00:00.000Z",
+      "strategy": {
+        "nodeOverdueDays": 3,
+        "taskBufferDays": 1,
+        "skipHolidays": true,
+        "workStart": "09:00",
+        "workEnd": "18:00"
+      },
+      "satellites": [
+        {
+          "id": "sat-a",
+          "code": "A",
+          "name": "Satellite A"
+        },
+        {
+          "id": "sat-b",
+          "code": "B",
+          "name": "Satellite B"
+        },
+        {
+          "id": "sat-c",
+          "code": "C",
+          "name": "Satellite C"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "A-1",
+          "satelliteId": "sat-a",
+          "name": "Thermal vacuum test",
+          "plannedHours": 18,
+          "plannedWorkHours": 18,
+          "scheduledWorkHours": 18,
+          "predecessors": [],
+          "relationsConfigured": true,
+          "status": "running",
+          "arranged": true,
+          "requestedDate": null,
+          "equipment": "Device A",
+          "segments": [
+            {
+              "start": "2026-11-12T09:00:00+08:00",
+              "end": "2026-11-12T18:00:00+08:00"
+            },
+            {
+              "start": "2026-11-13T09:00:00+08:00",
+              "end": "2026-11-13T18:00:00+08:00"
+            }
+          ],
+          "start": "2026-11-12T09:00:00+08:00",
+          "end": "2026-11-13T18:00:00+08:00",
+          "milestone": null,
+          "planningIssue": null,
+          "repeatOf": null,
+          "executionLineId": "execution:2026-11-12:A-1",
+          "executionLineState": "running",
+          "monitorLineId": null,
+          "feedback": {
+            "source": "Downstream execution system",
+            "receivedAt": "2026-11-12T01:00:00.000Z",
+            "taskStatus": "running",
+            "stages": [
+              {
+                "id": "stage-1",
+                "name": "Preparation",
+                "status": "succeeded",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-2",
+                "name": "Environment check",
+                "status": "succeeded",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-3",
+                "name": "Equipment test",
+                "status": "running",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-4",
+                "name": "Data capture",
+                "status": "not_started",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-5",
+                "name": "Analysis",
+                "status": "not_started",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-6",
+                "name": "Result review",
+                "status": "not_started",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              }
+            ]
+          },
+          "createdAt": "2026-11-12T01:00:00.000Z",
+          "version": 1
+        },
+        {
+          "id": "A-2",
+          "satelliteId": "sat-a",
+          "name": "Vibration test",
+          "plannedHours": 9,
+          "plannedWorkHours": 9,
+          "scheduledWorkHours": 9,
+          "predecessors": [
+            "A-1"
+          ],
+          "relationsConfigured": true,
+          "status": "pending_dispatch",
+          "arranged": true,
+          "requestedDate": null,
+          "equipment": "Device A",
+          "segments": [
+            {
+              "start": "2026-11-16T09:00:00+08:00",
+              "end": "2026-11-16T18:00:00+08:00"
+            }
+          ],
+          "start": "2026-11-16T09:00:00+08:00",
+          "end": "2026-11-16T18:00:00+08:00",
+          "milestone": null,
+          "planningIssue": null,
+          "repeatOf": null,
+          "executionLineId": null,
+          "executionLineState": null,
+          "monitorLineId": null,
+          "feedback": null,
+          "createdAt": "2026-11-12T01:00:00.000Z",
+          "version": 1
+        },
+        {
+          "id": "A-3",
+          "satelliteId": "sat-a",
+          "name": "EMC test",
+          "plannedHours": 9,
+          "plannedWorkHours": 9,
+          "scheduledWorkHours": 9,
+          "predecessors": [
+            "A-2"
+          ],
+          "relationsConfigured": true,
+          "status": "pending_dispatch",
+          "arranged": true,
+          "requestedDate": null,
+          "equipment": "Device A",
+          "segments": [
+            {
+              "start": "2026-11-18T09:00:00+08:00",
+              "end": "2026-11-18T18:00:00+08:00"
+            }
+          ],
+          "start": "2026-11-18T09:00:00+08:00",
+          "end": "2026-11-18T18:00:00+08:00",
+          "milestone": "2026-11-26",
+          "planningIssue": null,
+          "repeatOf": null,
+          "executionLineId": null,
+          "executionLineState": null,
+          "monitorLineId": null,
+          "feedback": null,
+          "createdAt": "2026-11-12T01:00:00.000Z",
+          "version": 1
+        },
+        {
+          "id": "A-4",
+          "satelliteId": "sat-a",
+          "name": "Solar array deployment",
+          "plannedHours": 9,
+          "plannedWorkHours": 9,
+          "scheduledWorkHours": 9,
+          "predecessors": [],
+          "relationsConfigured": false,
+          "status": "pending_arrangement",
+          "arranged": false,
+          "requestedDate": null,
+          "equipment": null,
+          "segments": [],
+          "start": null,
+          "end": null,
+          "milestone": null,
+          "planningIssue": null,
+          "repeatOf": null,
+          "executionLineId": null,
+          "executionLineState": null,
+          "monitorLineId": null,
+          "feedback": null,
+          "createdAt": "2026-11-12T01:00:00.000Z",
+          "version": 1
+        },
+        {
+          "id": "B-1",
+          "satelliteId": "sat-b",
+          "name": "Antenna deployment",
+          "plannedHours": 18,
+          "plannedWorkHours": 18,
+          "scheduledWorkHours": 18,
+          "predecessors": [],
+          "relationsConfigured": true,
+          "status": "failed",
+          "arranged": true,
+          "requestedDate": null,
+          "equipment": "Device B",
+          "segments": [
+            {
+              "start": "2026-11-12T09:00:00+08:00",
+              "end": "2026-11-12T18:00:00+08:00"
+            },
+            {
+              "start": "2026-11-13T09:00:00+08:00",
+              "end": "2026-11-13T18:00:00+08:00"
+            }
+          ],
+          "start": "2026-11-12T09:00:00+08:00",
+          "end": "2026-11-13T18:00:00+08:00",
+          "milestone": null,
+          "planningIssue": null,
+          "repeatOf": null,
+          "executionLineId": "execution:2026-11-12:B-1",
+          "executionLineState": "failed",
+          "monitorLineId": null,
+          "feedback": {
+            "source": "Downstream execution system",
+            "receivedAt": "2026-11-12T01:00:00.000Z",
+            "taskStatus": "failed",
+            "stages": [
+              {
+                "id": "stage-1",
+                "name": "Preparation",
+                "status": "succeeded",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-2",
+                "name": "Environment check",
+                "status": "succeeded",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-3",
+                "name": "Equipment test",
+                "status": "failed",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-4",
+                "name": "Data capture",
+                "status": "not_started",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-5",
+                "name": "Analysis",
+                "status": "not_started",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              },
+              {
+                "id": "stage-6",
+                "name": "Result review",
+                "status": "not_started",
+                "detail": "",
+                "startedAt": null,
+                "finishedAt": null
+              }
+            ]
+          },
+          "createdAt": "2026-11-12T01:00:00.000Z",
+          "version": 1
+        },
+        {
+          "id": "B-2",
+          "satelliteId": "sat-b",
+          "name": "RF link verification",
+          "plannedHours": 9,
+          "plannedWorkHours": 9,
+          "scheduledWorkHours": 9,
+          "predecessors": [
+            "B-1"
+          ],
+          "relationsConfigured": true,
+          "status": "pending_dispatch",
+          "arranged": true,
+          "requestedDate": null,
+          "equipment": "Device B",
+          "segments": [
+            {
+              "start": "2026-11-16T09:00:00+08:00",
+              "end": "2026-11-16T18:00:00+08:00"
+            }
+          ],
+          "start": "2026-11-16T09:00:00+08:00",
+          "end": "2026-11-16T18:00:00+08:00",
+          "milestone": null,
+          "planningIssue": null,
+          "repeatOf": null,
+          "executionLineId": null,
+          "executionLineState": null,
+          "monitorLineId": null,
+          "feedback": null,
+          "createdAt": "2026-11-12T01:00:00.000Z",
+          "version": 1
+        }
+      ]
+    }
+  }
+}

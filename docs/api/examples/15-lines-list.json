@@ -1,0 +1,37 @@
+{
+  "title": "Today's execution lines",
+  "request": {
+    "method": "GET",
+    "path": "/api/execution/lines"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "runId": "execution:2026-11-12:A-1",
+        "day": "2026-11-12",
+        "headTaskId": "A-1",
+        "taskIds": [
+          "A-1"
+        ],
+        "state": "running",
+        "allowedActions": [
+          "pause",
+          "end"
+        ]
+      },
+      {
+        "runId": "execution:2026-11-12:B-1",
+        "day": "2026-11-12",
+        "headTaskId": "B-1",
+        "taskIds": [
+          "B-1"
+        ],
+        "state": "failed",
+        "allowedActions": [
+          "end"
+        ]
+      }
+    ]
+  }
+}

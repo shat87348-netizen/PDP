@@ -1,0 +1,18 @@
+{
+  "title": "Maintenance windows overlapping a date range",
+  "request": {
+    "method": "GET",
+    "path": "/api/equipment/maintenance?from=2026-11-19&to=2026-11-25"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "equipment": "Device B",
+        "from": "2026-11-18",
+        "to": "2026-11-20",
+        "label": "Maintenance"
+      }
+    ]
+  }
+}

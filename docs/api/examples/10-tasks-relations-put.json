@@ -1,0 +1,40 @@
+{
+  "title": "Save prerequisites (empty list = explicitly none)",
+  "request": {
+    "method": "PUT",
+    "path": "/api/tasks/C-1/relations",
+    "body": {
+      "expectedVersion": 1,
+      "predecessors": []
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "C-1",
+      "satelliteId": "sat-c",
+      "name": "Battery test",
+      "plannedHours": 27,
+      "plannedWorkHours": 27,
+      "scheduledWorkHours": 27,
+      "predecessors": [],
+      "relationsConfigured": true,
+      "status": "pending_arrangement",
+      "arranged": false,
+      "requestedDate": null,
+      "equipment": null,
+      "segments": [],
+      "start": null,
+      "end": null,
+      "milestone": null,
+      "planningIssue": null,
+      "repeatOf": null,
+      "executionLineId": null,
+      "executionLineState": null,
+      "monitorLineId": null,
+      "feedback": null,
+      "createdAt": "2026-11-12T01:00:00.000Z",
+      "version": 2
+    }
+  }
+}

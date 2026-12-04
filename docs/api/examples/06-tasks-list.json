@@ -1,0 +1,134 @@
+{
+  "title": "List tasks of a satellite",
+  "request": {
+    "method": "GET",
+    "path": "/api/tasks?satelliteId=sat-b"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "B-1",
+        "satelliteId": "sat-b",
+        "name": "Antenna deployment",
+        "plannedHours": 18,
+        "plannedWorkHours": 18,
+        "scheduledWorkHours": 18,
+        "predecessors": [],
+        "relationsConfigured": true,
+        "status": "failed",
+        "arranged": true,
+        "requestedDate": null,
+        "equipment": "Device B",
+        "segments": [
+          {
+            "start": "2026-11-12T09:00:00+08:00",
+            "end": "2026-11-12T18:00:00+08:00"
+          },
+          {
+            "start": "2026-11-13T09:00:00+08:00",
+            "end": "2026-11-13T18:00:00+08:00"
+          }
+        ],
+        "start": "2026-11-12T09:00:00+08:00",
+        "end": "2026-11-13T18:00:00+08:00",
+        "milestone": null,
+        "planningIssue": null,
+        "repeatOf": null,
+        "executionLineId": "execution:2026-11-12:B-1",
+        "executionLineState": "failed",
+        "monitorLineId": null,
+        "feedback": {
+          "source": "Downstream execution system",
+          "receivedAt": "2026-11-12T01:00:00.000Z",
+          "taskStatus": "failed",
+          "stages": [
+            {
+              "id": "stage-1",
+              "name": "Preparation",
+              "status": "succeeded",
+              "detail": "",
+              "startedAt": null,
+              "finishedAt": null
+            },
+            {
+              "id": "stage-2",
+              "name": "Environment check",
+              "status": "succeeded",
+              "detail": "",
+              "startedAt": null,
+              "finishedAt": null
+            },
+            {
+              "id": "stage-3",
+              "name": "Equipment test",
+              "status": "failed",
+              "detail": "",
+              "startedAt": null,
+              "finishedAt": null
+            },
+            {
+              "id": "stage-4",
+              "name": "Data capture",
+              "status": "not_started",
+              "detail": "",
+              "startedAt": null,
+              "finishedAt": null
+            },
+            {
+              "id": "stage-5",
+              "name": "Analysis",
+              "status": "not_started",
+              "detail": "",
+              "startedAt": null,
+              "finishedAt": null
+            },
+            {
+              "id": "stage-6",
+              "name": "Result review",
+              "status": "not_started",
+              "detail": "",
+              "startedAt": null,
+              "finishedAt": null
+            }
+          ]
+        },
+        "createdAt": "2026-11-12T01:00:00.000Z",
+        "version": 1
+      },
+      {
+        "id": "B-2",
+        "satelliteId": "sat-b",
+        "name": "RF link verification",
+        "plannedHours": 9,
+        "plannedWorkHours": 9,
+        "scheduledWorkHours": 9,
+        "predecessors": [
+          "B-1"
+        ],
+        "relationsConfigured": true,
+        "status": "pending_dispatch",
+        "arranged": true,
+        "requestedDate": null,
+        "equipment": "Device B",
+        "segments": [
+          {
+            "start": "2026-11-16T09:00:00+08:00",
+            "end": "2026-11-16T18:00:00+08:00"
+          }
+        ],
+        "start": "2026-11-16T09:00:00+08:00",
+        "end": "2026-11-16T18:00:00+08:00",
+        "milestone": null,
+        "planningIssue": null,
+        "repeatOf": null,
+        "executionLineId": null,
+        "executionLineState": null,
+        "monitorLineId": null,
+        "feedback": null,
+        "createdAt": "2026-11-12T01:00:00.000Z",
+        "version": 1
+      }
+    ]
+  }
+}

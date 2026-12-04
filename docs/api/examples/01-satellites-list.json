@@ -1,0 +1,27 @@
+{
+  "title": "List satellites",
+  "request": {
+    "method": "GET",
+    "path": "/api/satellites"
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "sat-a",
+        "code": "A",
+        "name": "Satellite A"
+      },
+      {
+        "id": "sat-b",
+        "code": "B",
+        "name": "Satellite B"
+      },
+      {
+        "id": "sat-c",
+        "code": "C",
+        "name": "Satellite C"
+      }
+    ]
+  }
+}

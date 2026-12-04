@@ -1,0 +1,35 @@
+{
+  "title": "Downstream system pushes a report",
+  "request": {
+    "method": "POST",
+    "path": "/api/feedback",
+    "body": {
+      "taskId": "A-1",
+      "report": {
+        "source": "Downstream execution system",
+        "receivedAt": "2026-11-12T05:00:00Z",
+        "taskStatus": "succeeded",
+        "stages": [
+          {
+            "id": "prepare",
+            "name": "Preparation",
+            "status": "succeeded"
+          },
+          {
+            "id": "run",
+            "name": "Equipment test",
+            "status": "succeeded"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "accepted": true,
+      "taskId": "A-1",
+      "taskStatus": "succeeded"
+    }
+  }
+}

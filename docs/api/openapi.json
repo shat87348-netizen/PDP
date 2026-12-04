@@ -1,0 +1,3026 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Satellite Test Task Planning API (simulated)",
+    "version": "0.1.0",
+    "description": "Contract the planning front end expects from the backend. Every endpoint below is simulated by this project (server/api), with realistic seed data, so it can be called today. See README.md in this folder for conventions (time, errors, concurrency)."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3003",
+      "description": "Local simulation"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Reference data"
+    },
+    {
+      "name": "Strategy"
+    },
+    {
+      "name": "Tasks"
+    },
+    {
+      "name": "Plan"
+    },
+    {
+      "name": "Execution"
+    },
+    {
+      "name": "Feedback"
+    },
+    {
+      "name": "Simulation only",
+      "description": "Not part of the real API"
+    }
+  ],
+  "paths": {
+    "/api/satellites": {
+      "get": {
+        "tags": [
+          "Reference data"
+        ],
+        "summary": "List satellites",
+        "description": "The satellite catalog. Tasks refer to a satellite by `id`; `code` is the prefix of local task IDs.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Satellite"
+                  }
+                },
+                "example": [
+                  {
+                    "id": "sat-a",
+                    "code": "A",
+                    "name": "Satellite A"
+                  },
+                  {
+                    "id": "sat-b",
+                    "code": "B",
+                    "name": "Satellite B"
+                  },
+                  {
+                    "id": "sat-c",
+                    "code": "C",
+                    "name": "Satellite C"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calendar": {
+      "get": {
+        "tags": [
+          "Reference data"
+        ],
+        "summary": "Time zone, holidays and default working hours",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Calendar"
+                },
+                "example": {
+                  "timeZone": "Asia/Singapore",
+                  "utcOffset": "+08:00",
+                  "weekendDays": [
+                    "Saturday",
+                    "Sunday"
+                  ],
+                  "holidays": [
+                    {
+                      "date": "2026-12-25",
+                      "name": "Public holiday"
+                    },
+                    {
+                      "date": "2027-01-01",
+                      "name": "Public holiday"
+                    }
+                  ],
+                  "defaultWorkingHours": {
+                    "start": "09:00",
+                    "end": "18:00"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipment": {
+      "get": {
+        "tags": [
+          "Reference data"
+        ],
+        "summary": "List equipment",
+        "description": "Every known device, including idle ones. `inAutoAllocationPool` devices are the ones automatic allocation may choose; any device can be assigned manually.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Equipment"
+                  }
+                },
+                "example": [
+                  {
+                    "id": "Device A",
+                    "name": "Device A",
+                    "inAutoAllocationPool": true,
+                    "status": "available",
+                    "bookedToday": [
+                      "A-1"
+                    ]
+                  },
+                  {
+                    "id": "Device B",
+                    "name": "Device B",
+                    "inAutoAllocationPool": true,
+                    "status": "available",
+                    "bookedToday": [
+                      "B-1"
+                    ]
+                  },
+                  {
+                    "id": "Device C",
+                    "name": "Device C",
+                    "inAutoAllocationPool": true,
+                    "status": "available",
+                    "bookedToday": []
+                  },
+                  {
+                    "id": "Device D",
+                    "name": "Device D",
+                    "inAutoAllocationPool": false,
+                    "status": "available",
+                    "bookedToday": []
+                  },
+                  {
+                    "id": "Device E",
+                    "name": "Device E",
+                    "inAutoAllocationPool": false,
+                    "status": "available",
+                    "bookedToday": []
+                  },
+                  {
+                    "id": "Device F",
+                    "name": "Device F",
+                    "inAutoAllocationPool": false,
+                    "status": "available",
+                    "bookedToday": []
+                  },
+                  {
+                    "id": "Device G",
+                    "name": "Device G",
+                    "inAutoAllocationPool": false,
+                    "status": "available",
+                    "bookedToday": []
+                  },
+                  {
+                    "id": "Device H",
+                    "name": "Device H",
+                    "inAutoAllocationPool": false,
+                    "status": "available",
+                    "bookedToday": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipment/maintenance": {
+      "get": {
+        "tags": [
+          "Reference data"
+        ],
+        "summary": "Maintenance windows",
+        "description": "Windows overlapping `from`..`to` (inclusive plant-local dates). Both bounds are optional.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2026-11-19"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2026-11-25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Maintenance"
+                  }
+                },
+                "example": [
+                  {
+                    "equipment": "Device B",
+                    "from": "2026-11-18",
+                    "to": "2026-11-20",
+                    "label": "Maintenance"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy": {
+      "get": {
+        "tags": [
+          "Strategy"
+        ],
+        "summary": "Get the scheduling strategy",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Strategy"
+                },
+                "example": {
+                  "nodeOverdueDays": 3,
+                  "taskBufferDays": 1,
+                  "skipHolidays": true,
+                  "workStart": "09:00",
+                  "workEnd": "18:00"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Strategy"
+        ],
+        "summary": "Change the scheduling strategy",
+        "description": "The planned duration of a task is in hours, so changing the working hours never changes how long a task takes; scheduled work outside the new hours becomes overtime. The response says what changed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Strategy"
+              },
+              "example": {
+                "nodeOverdueDays": 3,
+                "taskBufferDays": 1,
+                "skipHolidays": true,
+                "workStart": "09:00",
+                "workEnd": "17:00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrategyChange"
+                },
+                "example": {
+                  "strategy": {
+                    "nodeOverdueDays": 3,
+                    "taskBufferDays": 1,
+                    "skipHolidays": true,
+                    "workStart": "09:00",
+                    "workEnd": "17:00"
+                  },
+                  "impact": {
+                    "newOvertime": [
+                      "A-1",
+                      "A-2",
+                      "A-3",
+                      "B-1",
+                      "B-2",
+                      "C-1"
+                    ],
+                    "blockingBefore": 0,
+                    "blockingAfter": 0,
+                    "needsRepublish": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A business rule rejects the change (RULE_VIOLATION)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RULE_VIOLATION",
+                    "message": "Timestamps must be on a 30-minute boundary (:00 or :30, no seconds)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "List tasks",
+        "parameters": [
+          {
+            "name": "satelliteId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "sat-b"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending_arrangement",
+                "pending_allocation",
+                "pending_dispatch",
+                "dispatched",
+                "running",
+                "interrupted",
+                "succeeded",
+                "failed",
+                "cancelled",
+                "ended"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                },
+                "example": [
+                  {
+                    "id": "B-1",
+                    "satelliteId": "sat-b",
+                    "name": "Antenna deployment",
+                    "plannedHours": 18,
+                    "plannedWorkHours": 18,
+                    "scheduledWorkHours": 18,
+                    "predecessors": [],
+                    "relationsConfigured": true,
+                    "status": "failed",
+                    "arranged": true,
+                    "requestedDate": null,
+                    "equipment": "Device B",
+                    "segments": [
+                      {
+                        "start": "2026-11-12T09:00:00+08:00",
+                        "end": "2026-11-12T18:00:00+08:00"
+                      },
+                      {
+                        "start": "2026-11-13T09:00:00+08:00",
+                        "end": "2026-11-13T18:00:00+08:00"
+                      }
+                    ],
+                    "start": "2026-11-12T09:00:00+08:00",
+                    "end": "2026-11-13T18:00:00+08:00",
+                    "milestone": null,
+                    "planningIssue": null,
+                    "repeatOf": null,
+                    "executionLineId": "execution:2026-11-12:B-1",
+                    "executionLineState": "failed",
+                    "monitorLineId": null,
+                    "feedback": {
+                      "source": "Downstream execution system",
+                      "receivedAt": "2026-11-12T01:00:00.000Z",
+                      "taskStatus": "failed",
+                      "stages": [
+                        {
+                          "id": "stage-1",
+                          "name": "Preparation",
+                          "status": "succeeded",
+                          "detail": "",
+                          "startedAt": null,
+                          "finishedAt": null
+                        },
+                        {
+                          "id": "stage-2",
+                          "name": "Environment check",
+                          "status": "succeeded",
+                          "detail": "",
+                          "startedAt": null,
+                          "finishedAt": null
+                        },
+                        {
+                          "id": "stage-3",
+                          "name": "Equipment test",
+                          "status": "failed",
+                          "detail": "",
+                          "startedAt": null,
+                          "finishedAt": null
+                        },
+                        {
+                          "id": "stage-4",
+                          "name": "Data capture",
+                          "status": "not_started",
+                          "detail": "",
+                          "startedAt": null,
+                          "finishedAt": null
+                        },
+                        {
+                          "id": "stage-5",
+                          "name": "Analysis",
+                          "status": "not_started",
+                          "detail": "",
+                          "startedAt": null,
+                          "finishedAt": null
+                        },
+                        {
+                          "id": "stage-6",
+                          "name": "Result review",
+                          "status": "not_started",
+                          "detail": "",
+                          "startedAt": null,
+                          "finishedAt": null
+                        }
+                      ]
+                    },
+                    "createdAt": "2026-11-12T01:00:00.000Z",
+                    "version": 1
+                  },
+                  {
+                    "id": "B-2",
+                    "satelliteId": "sat-b",
+                    "name": "RF link verification",
+                    "plannedHours": 9,
+                    "plannedWorkHours": 9,
+                    "scheduledWorkHours": 9,
+                    "predecessors": [
+                      "B-1"
+                    ],
+                    "relationsConfigured": true,
+                    "status": "pending_dispatch",
+                    "arranged": true,
+                    "requestedDate": null,
+                    "equipment": "Device B",
+                    "segments": [
+                      {
+                        "start": "2026-11-16T09:00:00+08:00",
+                        "end": "2026-11-16T18:00:00+08:00"
+                      }
+                    ],
+                    "start": "2026-11-16T09:00:00+08:00",
+                    "end": "2026-11-16T18:00:00+08:00",
+                    "milestone": null,
+                    "planningIssue": null,
+                    "repeatOf": null,
+                    "executionLineId": null,
+                    "executionLineState": null,
+                    "monitorLineId": null,
+                    "feedback": null,
+                    "createdAt": "2026-11-12T01:00:00.000Z",
+                    "version": 1
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Create a task",
+        "description": "Starts in `pending_arrangement` with no prerequisites configured and no schedule. The response carries a `Location` header.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "satelliteId",
+                  "name",
+                  "plannedHours"
+                ],
+                "properties": {
+                  "satelliteId": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "1-100 characters"
+                  },
+                  "plannedHours": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Planned duration in whole hours"
+                  }
+                }
+              },
+              "example": {
+                "satelliteId": "sat-c",
+                "name": "Battery test",
+                "plannedHours": 27
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                },
+                "example": {
+                  "id": "C-1",
+                  "satelliteId": "sat-c",
+                  "name": "Battery test",
+                  "plannedHours": 27,
+                  "plannedWorkHours": 27,
+                  "scheduledWorkHours": 27,
+                  "predecessors": [],
+                  "relationsConfigured": false,
+                  "status": "pending_arrangement",
+                  "arranged": false,
+                  "requestedDate": null,
+                  "equipment": null,
+                  "segments": [],
+                  "start": null,
+                  "end": null,
+                  "milestone": null,
+                  "planningIssue": null,
+                  "repeatOf": null,
+                  "executionLineId": null,
+                  "executionLineState": null,
+                  "monitorLineId": null,
+                  "feedback": null,
+                  "createdAt": "2026-11-12T01:00:00.000Z",
+                  "version": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A business rule rejects the change (RULE_VIOLATION)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RULE_VIOLATION",
+                    "message": "Timestamps must be on a 30-minute boundary (:00 or :30, no seconds)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{id}": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get a task",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A-1",
+            "description": "Task ID, for example A-1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                },
+                "example": {
+                  "id": "A-1",
+                  "satelliteId": "sat-a",
+                  "name": "Thermal vacuum test",
+                  "plannedHours": 18,
+                  "plannedWorkHours": 18,
+                  "scheduledWorkHours": 18,
+                  "predecessors": [],
+                  "relationsConfigured": true,
+                  "status": "running",
+                  "arranged": true,
+                  "requestedDate": null,
+                  "equipment": "Device A",
+                  "segments": [
+                    {
+                      "start": "2026-11-12T09:00:00+08:00",
+                      "end": "2026-11-12T18:00:00+08:00"
+                    },
+                    {
+                      "start": "2026-11-13T09:00:00+08:00",
+                      "end": "2026-11-13T18:00:00+08:00"
+                    }
+                  ],
+                  "start": "2026-11-12T09:00:00+08:00",
+                  "end": "2026-11-13T18:00:00+08:00",
+                  "milestone": null,
+                  "planningIssue": null,
+                  "repeatOf": null,
+                  "executionLineId": "execution:2026-11-12:A-1",
+                  "executionLineState": "running",
+                  "monitorLineId": null,
+                  "feedback": {
+                    "source": "Downstream execution system",
+                    "receivedAt": "2026-11-12T01:00:00.000Z",
+                    "taskStatus": "running",
+                    "stages": [
+                      {
+                        "id": "stage-1",
+                        "name": "Preparation",
+                        "status": "succeeded",
+                        "detail": "",
+                        "startedAt": null,
+                        "finishedAt": null
+                      },
+                      {
+                        "id": "stage-2",
+                        "name": "Environment check",
+                        "status": "succeeded",
+                        "detail": "",
+                        "startedAt": null,
+                        "finishedAt": null
+                      },
+                      {
+                        "id": "stage-3",
+                        "name": "Equipment test",
+                        "status": "running",
+                        "detail": "",
+                        "startedAt": null,
+                        "finishedAt": null
+                      },
+                      {
+                        "id": "stage-4",
+                        "name": "Data capture",
+                        "status": "not_started",
+                        "detail": "",
+                        "startedAt": null,
+                        "finishedAt": null
+                      },
+                      {
+                        "id": "stage-5",
+                        "name": "Analysis",
+                        "status": "not_started",
+                        "detail": "",
+                        "startedAt": null,
+                        "finishedAt": null
+                      },
+                      {
+                        "id": "stage-6",
+                        "name": "Result review",
+                        "status": "not_started",
+                        "detail": "",
+                        "startedAt": null,
+                        "finishedAt": null
+                      }
+                    ]
+                  },
+                  "createdAt": "2026-11-12T01:00:00.000Z",
+                  "version": 1
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (NOT_FOUND)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Task Z-9 was not found"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{id}/relations": {
+      "put": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Save prerequisites",
+        "description": "Replaces the prerequisite list. An empty list is an explicit \"no prerequisites\" (different from never configured). Prerequisites must be other active tasks of the same satellite and must not form a cycle. Locked tasks (running, interrupted, ended, cancelled) are rejected.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A-1",
+            "description": "Task ID, for example A-1"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "expectedVersion",
+                  "predecessors"
+                ],
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer"
+                  },
+                  "predecessors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "expectedVersion": 1,
+                "predecessors": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                },
+                "example": {
+                  "id": "C-1",
+                  "satelliteId": "sat-c",
+                  "name": "Battery test",
+                  "plannedHours": 27,
+                  "plannedWorkHours": 27,
+                  "scheduledWorkHours": 27,
+                  "predecessors": [],
+                  "relationsConfigured": true,
+                  "status": "pending_arrangement",
+                  "arranged": false,
+                  "requestedDate": null,
+                  "equipment": null,
+                  "segments": [],
+                  "start": null,
+                  "end": null,
+                  "milestone": null,
+                  "planningIssue": null,
+                  "repeatOf": null,
+                  "executionLineId": null,
+                  "executionLineState": null,
+                  "monitorLineId": null,
+                  "feedback": null,
+                  "createdAt": "2026-11-12T01:00:00.000Z",
+                  "version": 2
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (NOT_FOUND)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Task Z-9 was not found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict (VERSION_CONFLICT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "VERSION_CONFLICT",
+                    "message": "Task C-1 was changed by someone else (current version 3, you sent 1). Reload it and try again.",
+                    "details": {
+                      "currentVersion": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A business rule rejects the change (RULE_VIOLATION)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RULE_VIOLATION",
+                    "message": "Timestamps must be on a 30-minute boundary (:00 or :30, no seconds)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{id}/schedule": {
+      "put": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Set device and occupied intervals",
+        "description": "Replaces the task's intervals. Rules: timestamps on 30-minute boundaries, at most one interval per day, none crossing midnight, device from the catalog, task not running/finished. Time outside working hours is accepted and counts as overtime; resource clashes are accepted too and surface as issues when the task is started. A dispatched task returns to `pending_dispatch`.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A-1",
+            "description": "Task ID, for example A-1"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "expectedVersion",
+                  "equipment",
+                  "segments"
+                ],
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer"
+                  },
+                  "equipment": {
+                    "type": "string"
+                  },
+                  "segments": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Segment"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "expectedVersion": 2,
+                "equipment": "Device E",
+                "segments": [
+                  {
+                    "start": "2026-11-16T09:00:00+08:00",
+                    "end": "2026-11-16T18:00:00+08:00"
+                  },
+                  {
+                    "start": "2026-11-17T09:00:00+08:00",
+                    "end": "2026-11-17T18:00:00+08:00"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                },
+                "example": {
+                  "id": "C-1",
+                  "satelliteId": "sat-c",
+                  "name": "Battery test",
+                  "plannedHours": 27,
+                  "plannedWorkHours": 27,
+                  "scheduledWorkHours": 18,
+                  "predecessors": [],
+                  "relationsConfigured": true,
+                  "status": "pending_dispatch",
+                  "arranged": true,
+                  "requestedDate": null,
+                  "equipment": "Device E",
+                  "segments": [
+                    {
+                      "start": "2026-11-16T09:00:00+08:00",
+                      "end": "2026-11-16T18:00:00+08:00"
+                    },
+                    {
+                      "start": "2026-11-17T09:00:00+08:00",
+                      "end": "2026-11-17T18:00:00+08:00"
+                    }
+                  ],
+                  "start": "2026-11-16T09:00:00+08:00",
+                  "end": "2026-11-17T18:00:00+08:00",
+                  "milestone": null,
+                  "planningIssue": null,
+                  "repeatOf": null,
+                  "executionLineId": null,
+                  "executionLineState": null,
+                  "monitorLineId": null,
+                  "feedback": null,
+                  "createdAt": "2026-11-12T01:00:00.000Z",
+                  "version": 3
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (NOT_FOUND)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Task Z-9 was not found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict (VERSION_CONFLICT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "VERSION_CONFLICT",
+                    "message": "Task C-1 was changed by someone else (current version 3, you sent 1). Reload it and try again.",
+                    "details": {
+                      "currentVersion": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A business rule rejects the change (RULE_VIOLATION)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RULE_VIOLATION",
+                    "message": "Timestamps must be on a 30-minute boundary (:00 or :30, no seconds)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/published": {
+      "get": {
+        "tags": [
+          "Plan"
+        ],
+        "summary": "Published plan",
+        "description": "The snapshot the monitoring views read. 404 `NO_PUBLISHED_PLAN` until the first publish.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                },
+                "example": {
+                  "version": 1,
+                  "savedAt": "2026-11-12T01:00:00.000Z",
+                  "strategy": {
+                    "nodeOverdueDays": 3,
+                    "taskBufferDays": 1,
+                    "skipHolidays": true,
+                    "workStart": "09:00",
+                    "workEnd": "18:00"
+                  },
+                  "satellites": [
+                    {
+                      "id": "sat-a",
+                      "code": "A",
+                      "name": "Satellite A"
+                    },
+                    {
+                      "id": "sat-b",
+                      "code": "B",
+                      "name": "Satellite B"
+                    },
+                    {
+                      "id": "sat-c",
+                      "code": "C",
+                      "name": "Satellite C"
+                    }
+                  ],
+                  "tasks": [
+                    {
+                      "id": "A-1",
+                      "satelliteId": "sat-a",
+                      "name": "Thermal vacuum test",
+                      "plannedHours": 18,
+                      "plannedWorkHours": 18,
+                      "scheduledWorkHours": 18,
+                      "predecessors": [],
+                      "relationsConfigured": true,
+                      "status": "running",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device A",
+                      "segments": [
+                        {
+                          "start": "2026-11-12T09:00:00+08:00",
+                          "end": "2026-11-12T18:00:00+08:00"
+                        },
+                        {
+                          "start": "2026-11-13T09:00:00+08:00",
+                          "end": "2026-11-13T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-12T09:00:00+08:00",
+                      "end": "2026-11-13T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": "execution:2026-11-12:A-1",
+                      "executionLineState": "running",
+                      "monitorLineId": null,
+                      "feedback": {
+                        "source": "Downstream execution system",
+                        "receivedAt": "2026-11-12T01:00:00.000Z",
+                        "taskStatus": "running",
+                        "stages": [
+                          {
+                            "id": "stage-1",
+                            "name": "Preparation",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-2",
+                            "name": "Environment check",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-3",
+                            "name": "Equipment test",
+                            "status": "running",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-4",
+                            "name": "Data capture",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-5",
+                            "name": "Analysis",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-6",
+                            "name": "Result review",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          }
+                        ]
+                      },
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "A-2",
+                      "satelliteId": "sat-a",
+                      "name": "Vibration test",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [
+                        "A-1"
+                      ],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device A",
+                      "segments": [
+                        {
+                          "start": "2026-11-16T09:00:00+08:00",
+                          "end": "2026-11-16T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-16T09:00:00+08:00",
+                      "end": "2026-11-16T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "A-3",
+                      "satelliteId": "sat-a",
+                      "name": "EMC test",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [
+                        "A-2"
+                      ],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device A",
+                      "segments": [
+                        {
+                          "start": "2026-11-18T09:00:00+08:00",
+                          "end": "2026-11-18T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-18T09:00:00+08:00",
+                      "end": "2026-11-18T18:00:00+08:00",
+                      "milestone": "2026-11-26",
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "A-4",
+                      "satelliteId": "sat-a",
+                      "name": "Solar array deployment",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [],
+                      "relationsConfigured": false,
+                      "status": "pending_arrangement",
+                      "arranged": false,
+                      "requestedDate": null,
+                      "equipment": null,
+                      "segments": [],
+                      "start": null,
+                      "end": null,
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "B-1",
+                      "satelliteId": "sat-b",
+                      "name": "Antenna deployment",
+                      "plannedHours": 18,
+                      "plannedWorkHours": 18,
+                      "scheduledWorkHours": 18,
+                      "predecessors": [],
+                      "relationsConfigured": true,
+                      "status": "failed",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device B",
+                      "segments": [
+                        {
+                          "start": "2026-11-12T09:00:00+08:00",
+                          "end": "2026-11-12T18:00:00+08:00"
+                        },
+                        {
+                          "start": "2026-11-13T09:00:00+08:00",
+                          "end": "2026-11-13T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-12T09:00:00+08:00",
+                      "end": "2026-11-13T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": "execution:2026-11-12:B-1",
+                      "executionLineState": "failed",
+                      "monitorLineId": null,
+                      "feedback": {
+                        "source": "Downstream execution system",
+                        "receivedAt": "2026-11-12T01:00:00.000Z",
+                        "taskStatus": "failed",
+                        "stages": [
+                          {
+                            "id": "stage-1",
+                            "name": "Preparation",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-2",
+                            "name": "Environment check",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-3",
+                            "name": "Equipment test",
+                            "status": "failed",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-4",
+                            "name": "Data capture",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-5",
+                            "name": "Analysis",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-6",
+                            "name": "Result review",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          }
+                        ]
+                      },
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "B-2",
+                      "satelliteId": "sat-b",
+                      "name": "RF link verification",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [
+                        "B-1"
+                      ],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device B",
+                      "segments": [
+                        {
+                          "start": "2026-11-16T09:00:00+08:00",
+                          "end": "2026-11-16T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-16T09:00:00+08:00",
+                      "end": "2026-11-16T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing published yet (NO_PUBLISHED_PLAN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NO_PUBLISHED_PLAN",
+                    "message": "No plan has been published yet"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Plan"
+        ],
+        "summary": "Publish the current schedule",
+        "description": "Snapshots every task as it is now. `baseVersion` is the plan version you last saw (0 when none): a mismatch is 409 `VERSION_CONFLICT`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "baseVersion"
+                ],
+                "properties": {
+                  "baseVersion": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "example": {
+                "baseVersion": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Published",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                },
+                "example": {
+                  "version": 2,
+                  "savedAt": "2026-11-12T01:00:00.000Z",
+                  "strategy": {
+                    "nodeOverdueDays": 3,
+                    "taskBufferDays": 1,
+                    "skipHolidays": true,
+                    "workStart": "09:00",
+                    "workEnd": "17:00"
+                  },
+                  "satellites": [
+                    {
+                      "id": "sat-a",
+                      "code": "A",
+                      "name": "Satellite A"
+                    },
+                    {
+                      "id": "sat-b",
+                      "code": "B",
+                      "name": "Satellite B"
+                    },
+                    {
+                      "id": "sat-c",
+                      "code": "C",
+                      "name": "Satellite C"
+                    }
+                  ],
+                  "tasks": [
+                    {
+                      "id": "A-1",
+                      "satelliteId": "sat-a",
+                      "name": "Thermal vacuum test",
+                      "plannedHours": 18,
+                      "plannedWorkHours": 18,
+                      "scheduledWorkHours": 18,
+                      "predecessors": [],
+                      "relationsConfigured": true,
+                      "status": "running",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device A",
+                      "segments": [
+                        {
+                          "start": "2026-11-12T09:00:00+08:00",
+                          "end": "2026-11-12T18:00:00+08:00"
+                        },
+                        {
+                          "start": "2026-11-13T09:00:00+08:00",
+                          "end": "2026-11-13T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-12T09:00:00+08:00",
+                      "end": "2026-11-13T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": "execution:2026-11-12:A-1",
+                      "executionLineState": "running",
+                      "monitorLineId": null,
+                      "feedback": {
+                        "source": "Downstream execution system",
+                        "receivedAt": "2026-11-12T01:00:00.000Z",
+                        "taskStatus": "running",
+                        "stages": [
+                          {
+                            "id": "stage-1",
+                            "name": "Preparation",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-2",
+                            "name": "Environment check",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-3",
+                            "name": "Equipment test",
+                            "status": "running",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-4",
+                            "name": "Data capture",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-5",
+                            "name": "Analysis",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-6",
+                            "name": "Result review",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          }
+                        ]
+                      },
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "A-2",
+                      "satelliteId": "sat-a",
+                      "name": "Vibration test",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [
+                        "A-1"
+                      ],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device A",
+                      "segments": [
+                        {
+                          "start": "2026-11-16T09:00:00+08:00",
+                          "end": "2026-11-16T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-16T09:00:00+08:00",
+                      "end": "2026-11-16T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "A-3",
+                      "satelliteId": "sat-a",
+                      "name": "EMC test",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [
+                        "A-2"
+                      ],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device A",
+                      "segments": [
+                        {
+                          "start": "2026-11-18T09:00:00+08:00",
+                          "end": "2026-11-18T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-18T09:00:00+08:00",
+                      "end": "2026-11-18T18:00:00+08:00",
+                      "milestone": "2026-11-26",
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "A-4",
+                      "satelliteId": "sat-a",
+                      "name": "Solar array deployment",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [],
+                      "relationsConfigured": false,
+                      "status": "pending_arrangement",
+                      "arranged": false,
+                      "requestedDate": null,
+                      "equipment": null,
+                      "segments": [],
+                      "start": null,
+                      "end": null,
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "B-1",
+                      "satelliteId": "sat-b",
+                      "name": "Antenna deployment",
+                      "plannedHours": 18,
+                      "plannedWorkHours": 18,
+                      "scheduledWorkHours": 18,
+                      "predecessors": [],
+                      "relationsConfigured": true,
+                      "status": "failed",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device B",
+                      "segments": [
+                        {
+                          "start": "2026-11-12T09:00:00+08:00",
+                          "end": "2026-11-12T18:00:00+08:00"
+                        },
+                        {
+                          "start": "2026-11-13T09:00:00+08:00",
+                          "end": "2026-11-13T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-12T09:00:00+08:00",
+                      "end": "2026-11-13T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": "execution:2026-11-12:B-1",
+                      "executionLineState": "failed",
+                      "monitorLineId": null,
+                      "feedback": {
+                        "source": "Downstream execution system",
+                        "receivedAt": "2026-11-12T01:00:00.000Z",
+                        "taskStatus": "failed",
+                        "stages": [
+                          {
+                            "id": "stage-1",
+                            "name": "Preparation",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-2",
+                            "name": "Environment check",
+                            "status": "succeeded",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-3",
+                            "name": "Equipment test",
+                            "status": "failed",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-4",
+                            "name": "Data capture",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-5",
+                            "name": "Analysis",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          },
+                          {
+                            "id": "stage-6",
+                            "name": "Result review",
+                            "status": "not_started",
+                            "detail": "",
+                            "startedAt": null,
+                            "finishedAt": null
+                          }
+                        ]
+                      },
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "B-2",
+                      "satelliteId": "sat-b",
+                      "name": "RF link verification",
+                      "plannedHours": 9,
+                      "plannedWorkHours": 9,
+                      "scheduledWorkHours": 9,
+                      "predecessors": [
+                        "B-1"
+                      ],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device B",
+                      "segments": [
+                        {
+                          "start": "2026-11-16T09:00:00+08:00",
+                          "end": "2026-11-16T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-16T09:00:00+08:00",
+                      "end": "2026-11-16T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 1
+                    },
+                    {
+                      "id": "C-1",
+                      "satelliteId": "sat-c",
+                      "name": "Battery test",
+                      "plannedHours": 27,
+                      "plannedWorkHours": 27,
+                      "scheduledWorkHours": 18,
+                      "predecessors": [],
+                      "relationsConfigured": true,
+                      "status": "pending_dispatch",
+                      "arranged": true,
+                      "requestedDate": null,
+                      "equipment": "Device E",
+                      "segments": [
+                        {
+                          "start": "2026-11-16T09:00:00+08:00",
+                          "end": "2026-11-16T18:00:00+08:00"
+                        },
+                        {
+                          "start": "2026-11-17T09:00:00+08:00",
+                          "end": "2026-11-17T18:00:00+08:00"
+                        }
+                      ],
+                      "start": "2026-11-16T09:00:00+08:00",
+                      "end": "2026-11-17T18:00:00+08:00",
+                      "milestone": null,
+                      "planningIssue": null,
+                      "repeatOf": null,
+                      "executionLineId": null,
+                      "executionLineState": null,
+                      "monitorLineId": null,
+                      "feedback": null,
+                      "createdAt": "2026-11-12T01:00:00.000Z",
+                      "version": 3
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The published plan moved on (VERSION_CONFLICT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "VERSION_CONFLICT",
+                    "message": "The published plan is at version 2, not 1. Reload and try again.",
+                    "details": {
+                      "currentVersion": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/execution/lines": {
+      "get": {
+        "tags": [
+          "Execution"
+        ],
+        "summary": "Today's execution lines",
+        "description": "Tasks with work today, grouped by prerequisites (or by a \"Move to Today\" batch). Commands go to the line's `runId`; operate it from its head task.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExecutionLine"
+                  }
+                },
+                "example": [
+                  {
+                    "runId": "execution:2026-11-12:A-1",
+                    "day": "2026-11-12",
+                    "headTaskId": "A-1",
+                    "taskIds": [
+                      "A-1"
+                    ],
+                    "state": "running",
+                    "allowedActions": [
+                      "pause",
+                      "end"
+                    ]
+                  },
+                  {
+                    "runId": "execution:2026-11-12:B-1",
+                    "day": "2026-11-12",
+                    "headTaskId": "B-1",
+                    "taskIds": [
+                      "B-1"
+                    ],
+                    "state": "failed",
+                    "allowedActions": [
+                      "end"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/execution/lines/{runId}/commands": {
+      "post": {
+        "tags": [
+          "Execution"
+        ],
+        "summary": "Start, stop, continue or end a line",
+        "description": "The run ID contains `:` and `|`, so URL-encode it. The simulated execution system accepts what the rules allow (start needs a saved, conflict-free plan and succeeded external prerequisites; stop needs a running line; continue needs a stopped one; end closes any unfinished line) and answers 422 `COMMAND_REJECTED` otherwise.",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "execution:2026-11-12:A-1"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "start",
+                      "pause",
+                      "resume",
+                      "end"
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "action": "pause"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandAck"
+                },
+                "example": {
+                  "accepted": true,
+                  "runId": "execution:2026-11-12:A-1",
+                  "action": "pause",
+                  "state": "paused",
+                  "allowedActions": [
+                    "resume",
+                    "end"
+                  ],
+                  "tasks": [
+                    {
+                      "id": "A-1",
+                      "status": "interrupted"
+                    }
+                  ],
+                  "ackedAt": "2026-11-12T01:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (NOT_FOUND)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Task Z-9 was not found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No plan published (NO_PUBLISHED_PLAN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Rejected (COMMAND_REJECTED)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "COMMAND_REJECTED",
+                    "message": "The line has changed. Check its state and try again."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "get": {
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "Latest downstream report of a task",
+        "description": "Read-only in the UI. 404 `NO_FEEDBACK` when the task has none yet.",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "A-1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feedback"
+                },
+                "example": {
+                  "source": "Downstream execution system",
+                  "receivedAt": "2026-11-12T01:00:00.000Z",
+                  "taskStatus": "running",
+                  "stages": [
+                    {
+                      "id": "stage-1",
+                      "name": "Preparation",
+                      "status": "succeeded",
+                      "detail": "",
+                      "startedAt": null,
+                      "finishedAt": null
+                    },
+                    {
+                      "id": "stage-2",
+                      "name": "Environment check",
+                      "status": "succeeded",
+                      "detail": "",
+                      "startedAt": null,
+                      "finishedAt": null
+                    },
+                    {
+                      "id": "stage-3",
+                      "name": "Equipment test",
+                      "status": "running",
+                      "detail": "",
+                      "startedAt": null,
+                      "finishedAt": null
+                    },
+                    {
+                      "id": "stage-4",
+                      "name": "Data capture",
+                      "status": "not_started",
+                      "detail": "",
+                      "startedAt": null,
+                      "finishedAt": null
+                    },
+                    {
+                      "id": "stage-5",
+                      "name": "Analysis",
+                      "status": "not_started",
+                      "detail": "",
+                      "startedAt": null,
+                      "finishedAt": null
+                    },
+                    {
+                      "id": "stage-6",
+                      "name": "Result review",
+                      "status": "not_started",
+                      "detail": "",
+                      "startedAt": null,
+                      "finishedAt": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (NOT_FOUND)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Task Z-9 was not found"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "Downstream system pushes a report",
+        "description": "Stages always update. A reported `taskStatus` is adopted unless it would undo a finished task, reopen an ended line or restart a stopped one; when a task in a running line succeeds, the tasks waiting for it start.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "taskId",
+                  "report"
+                ],
+                "properties": {
+                  "taskId": {
+                    "type": "string"
+                  },
+                  "report": {
+                    "$ref": "#/components/schemas/Feedback"
+                  }
+                }
+              },
+              "example": {
+                "taskId": "A-1",
+                "report": {
+                  "source": "Downstream execution system",
+                  "receivedAt": "2026-11-12T05:00:00Z",
+                  "taskStatus": "succeeded",
+                  "stages": [
+                    {
+                      "id": "prepare",
+                      "name": "Preparation",
+                      "status": "succeeded"
+                    },
+                    {
+                      "id": "run",
+                      "name": "Equipment test",
+                      "status": "succeeded"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepted": {
+                      "type": "boolean"
+                    },
+                    "taskId": {
+                      "type": "string"
+                    },
+                    "taskStatus": {
+                      "type": "string",
+                      "enum": [
+                        "pending_arrangement",
+                        "pending_allocation",
+                        "pending_dispatch",
+                        "dispatched",
+                        "running",
+                        "interrupted",
+                        "succeeded",
+                        "failed",
+                        "cancelled",
+                        "ended"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "accepted": true,
+                  "taskId": "A-1",
+                  "taskStatus": "succeeded"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request (INVALID_REQUEST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_REQUEST",
+                    "message": "name is required",
+                    "details": {
+                      "field": "name"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found (NOT_FOUND)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Task Z-9 was not found"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A business rule rejects the change (RULE_VIOLATION)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RULE_VIOLATION",
+                    "message": "Timestamps must be on a 30-minute boundary (:00 or :30, no seconds)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/_mock/reset": {
+      "post": {
+        "tags": [
+          "Simulation only"
+        ],
+        "summary": "Restore the seed data",
+        "description": "Optionally pin the simulated \"today\" (`{ \"today\": \"2026-11-12\" }`).",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "today": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "reset": true,
+                  "today": "2026-11-12",
+                  "tasks": 6
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_REQUEST",
+                  "NOT_FOUND",
+                  "VERSION_CONFLICT",
+                  "RULE_VIOLATION",
+                  "COMMAND_REJECTED",
+                  "NO_PUBLISHED_PLAN",
+                  "NO_FEEDBACK"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "Human readable, safe to show to a user"
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "Satellite": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable external ID"
+          },
+          "code": {
+            "type": "string",
+            "description": "Short code; prefix of task IDs"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Calendar": {
+        "type": "object",
+        "properties": {
+          "timeZone": {
+            "type": "string"
+          },
+          "utcOffset": {
+            "type": "string"
+          },
+          "weekendDays": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "holidays": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "defaultWorkingHours": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Equipment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "inAutoAllocationPool": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "maintenance"
+            ],
+            "description": "As of today"
+          },
+          "bookedToday": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Task IDs"
+            }
+          }
+        }
+      },
+      "Maintenance": {
+        "type": "object",
+        "properties": {
+          "equipment": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "description": "Inclusive",
+            "format": "date"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "Strategy": {
+        "type": "object",
+        "required": [
+          "nodeOverdueDays",
+          "taskBufferDays",
+          "skipHolidays",
+          "workStart",
+          "workEnd"
+        ],
+        "properties": {
+          "nodeOverdueDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Milestone lateness (days) at which a warning escalates"
+          },
+          "taskBufferDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Days after a predecessor ends before a dependent may start"
+          },
+          "skipHolidays": {
+            "type": "boolean"
+          },
+          "workStart": {
+            "type": "string",
+            "description": "HH:mm on a 30-minute step",
+            "example": "09:00"
+          },
+          "workEnd": {
+            "type": "string",
+            "description": "HH:mm, after workStart",
+            "example": "18:00"
+          }
+        }
+      },
+      "StrategyChange": {
+        "type": "object",
+        "properties": {
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "impact": {
+            "type": "object",
+            "properties": {
+              "newOvertime": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Task IDs"
+                }
+              },
+              "blockingBefore": {
+                "type": "integer"
+              },
+              "blockingAfter": {
+                "type": "integer"
+              },
+              "needsRepublish": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "Segment": {
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "description": "One interval of occupied time (end exclusive).",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO 8601, 30-minute boundary",
+            "format": "date-time",
+            "example": "2026-11-12T09:00:00+08:00"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-12T18:00:00+08:00"
+          }
+        }
+      },
+      "FeedbackStage": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique within the report"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "running",
+              "succeeded",
+              "failed",
+              "interrupted",
+              "skipped"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "Feedback": {
+        "type": "object",
+        "required": [
+          "stages"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "taskStatus": {
+            "type": "string",
+            "enum": [
+              "running",
+              "succeeded",
+              "failed",
+              "interrupted",
+              "cancelled"
+            ],
+            "nullable": true
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedbackStage"
+            },
+            "minItems": 1,
+            "description": "In execution order"
+          }
+        }
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "<satellite code>-<n>; repeat runs are <original>-R<n>"
+          },
+          "satelliteId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "plannedHours": {
+            "type": "integer",
+            "description": "Planned duration in whole hours (the backend's `duration`)"
+          },
+          "plannedWorkHours": {
+            "type": "number"
+          },
+          "scheduledWorkHours": {
+            "type": "number"
+          },
+          "predecessors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relationsConfigured": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_arrangement",
+              "pending_allocation",
+              "pending_dispatch",
+              "dispatched",
+              "running",
+              "interrupted",
+              "succeeded",
+              "failed",
+              "cancelled",
+              "ended"
+            ]
+          },
+          "arranged": {
+            "type": "boolean"
+          },
+          "requestedDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "equipment": {
+            "type": "string",
+            "nullable": true
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            }
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "milestone": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "planningIssue": {
+            "type": "string",
+            "description": "Why automatic allocation failed",
+            "nullable": true
+          },
+          "repeatOf": {
+            "type": "string",
+            "nullable": true
+          },
+          "executionLineId": {
+            "type": "string",
+            "nullable": true
+          },
+          "executionLineState": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "running",
+              "paused",
+              "failed",
+              "completed",
+              "ended"
+            ],
+            "nullable": true
+          },
+          "monitorLineId": {
+            "type": "string",
+            "nullable": true
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/Feedback",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "description": "Send back as expectedVersion when updating"
+          }
+        }
+      },
+      "Plan": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "satellites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Satellite"
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            }
+          }
+        }
+      },
+      "ExecutionLine": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "headTaskId": {
+            "type": "string"
+          },
+          "taskIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "running",
+              "paused",
+              "failed",
+              "completed",
+              "ended"
+            ]
+          },
+          "allowedActions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "start",
+                "pause",
+                "resume",
+                "end"
+              ]
+            }
+          }
+        }
+      },
+      "CommandAck": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "allowedActions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "ackedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1984 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "测试任务规划",
+    "description": "Test Task Planning",
+    "version": "1.0"
+  },
+  "tags": [
+    {
+      "name": "权限API"
+    },
+    {
+      "name": "全局配置"
+    },
+    {
+      "name": "卫星API"
+    },
+    {
+      "name": "卫星任务管理"
+    },
+    {
+      "name": "细则API"
+    },
+    {
+      "name": "任务控制"
+    },
+    {
+      "name": "任务监控"
+    }
+  ],
+  "paths": {
+    "/auth/currentUser": {
+      "get": {
+        "summary": "获取当前用户",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "权限API"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultUserAuth"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "权限API",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302530-run"
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "登录",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "权限API"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultString"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {},
+            "x-apifox-ordering": 1
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "权限API",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302531-run"
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "登出",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "权限API"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "权限API",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302532-run"
+      }
+    },
+    "/globalConfig": {
+      "post": {
+        "summary": "保存全局配置",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "全局配置"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GlobalConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultGlobalConfig"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {},
+            "x-apifox-ordering": 1
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "全局配置",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302533-run"
+      },
+      "get": {
+        "summary": "获取全局配置",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "全局配置"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultGlobalConfig"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "全局配置",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302534-run"
+      }
+    },
+    "/satellite/all": {
+      "get": {
+        "summary": "获取所有卫星",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星API"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListSatellite"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星API",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302535-run"
+      }
+    },
+    "/task/list": {
+      "get": {
+        "summary": "获取任务列表（卫星结构展开）",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [
+          {
+            "name": "satIds",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListSatTaskVo"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302536-run"
+      }
+    },
+    "/task/position": {
+      "get": {
+        "summary": "获取任务位置",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [
+          {
+            "name": "moduleType",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": {},
+            "schema": {
+              "$ref": "#/components/schemas/ModuleType"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultTaskPositionVo"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302537-run"
+      }
+    },
+    "/task/position/save": {
+      "post": {
+        "summary": "保存任务位置",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskPositionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {},
+            "x-apifox-ordering": 1
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302538-run"
+      }
+    },
+    "/task/save": {
+      "post": {
+        "summary": "保存任务",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultTask"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {},
+            "x-apifox-ordering": 1
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302539-run"
+      }
+    },
+    "/task/{id}": {
+      "delete": {
+        "summary": "删除任务",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302540-run"
+      }
+    },
+    "/task/{id}/schedule": {
+      "post": {
+        "summary": "编排任务",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskScheduleDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultTask"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {},
+            "x-apifox-ordering": 1
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302541-run"
+      }
+    },
+    "/task/{id}/unschedule": {
+      "post": {
+        "summary": "取消编排任务",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "卫星任务管理"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultTask"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "卫星任务管理",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302542-run"
+      }
+    },
+    "/testSpecification/tree": {
+      "get": {
+        "summary": "获取细则树",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "细则API"
+        ],
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "satId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListSpecificationNode"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "细则API",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536302543-run"
+      }
+    },
+    "/task/control": {
+      "put": {
+        "summary": "任务控制(启动 停止 暂停)",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "任务控制"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskControlDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {},
+            "x-apifox-ordering": 1
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "任务控制",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-536437406-run"
+      }
+    },
+    "/task/monitor": {
+      "get": {
+        "summary": "监视订阅",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "任务监控"
+        ],
+        "parameters": [
+          {
+            "name": "satId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/TaskStateVo"
+                    },
+                    "x-apifox-orders": [],
+                    "properties": {},
+                    "x-apifox-ignore-properties": []
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apifox-ordering": 0
+          }
+        },
+        "security": [
+          {
+            "api-key": [],
+            "x-apifox": {
+              "schemeGroups": [
+                {
+                  "id": "yk1217A12mWCEARm3yOPi",
+                  "schemeIds": [
+                    "api-key"
+                  ]
+                }
+              ],
+              "required": true,
+              "use": {
+                "id": "yk1217A12mWCEARm3yOPi",
+                "configs": {
+                  "api-key": {
+                    "authConfigs": {
+                      "x-apifox": {
+                        "value": "{{apiKey}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "scopes": {
+                "yk1217A12mWCEARm3yOPi": {
+                  "api-key": []
+                }
+              }
+            }
+          }
+        ],
+        "x-apifox-folder": "任务监控",
+        "x-apifox-status": "released",
+        "x-run-in-apifox": "https://app.apifox.com/web/project/9042939/apis/api-537038411-run"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GlobalConfig": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodeOverdue": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taskBuffer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skipHolidays": {
+            "type": "boolean"
+          },
+          "workStartTime": {
+            "$ref": "#/components/schemas/LocalTime"
+          },
+          "workEndTime": {
+            "$ref": "#/components/schemas/LocalTime"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "nodeOverdue",
+          "taskBuffer",
+          "skipHolidays",
+          "workStartTime",
+          "workEndTime"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ExecutorControlTypeEnum": {
+        "type": "string",
+        "enum": [
+          "Start",
+          "Pause",
+          "Stop"
+        ],
+        "x-apifox-folder": ""
+      },
+      "EventStatus": {
+        "type": "object",
+        "properties": {
+          "serial": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/LocalDateTime"
+          },
+          "executionStatus": {
+            "type": "boolean"
+          },
+          "executionResult": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "serial",
+          "code",
+          "name",
+          "endTime",
+          "executionStatus",
+          "executionResult"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "LocalDate": {
+        "type": "string",
+        "format": "date",
+        "example": "2022-03-10T00:00:00.000Z",
+        "x-apifox-folder": ""
+      },
+      "LocalDateTime": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2022-03-10T12:15:50.000Z",
+        "x-apifox-folder": ""
+      },
+      "LocalTime": {
+        "type": "string",
+        "format": "local-time",
+        "externalDocs": {
+          "description": "As defined by 'partial-time' in RFC3339",
+          "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6"
+        },
+        "example": "13:45:30.123456789",
+        "x-apifox-folder": ""
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "userName": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "sso": {
+            "type": "boolean"
+          }
+        },
+        "x-apifox-orders": [
+          "userName",
+          "password",
+          "sso"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ModuleType": {
+        "type": "string",
+        "enum": [
+          "TaskManage",
+          "TaskMonitor"
+        ],
+        "x-apifox-folder": ""
+      },
+      "ResultGlobalConfig": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GlobalConfig"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultListSatTaskVo": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SatTaskVo"
+            }
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "PredecessorTask": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "name"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultListSatellite": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Satellite"
+            }
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultListSpecificationNode": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpecificationNode"
+            }
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultString": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultTask": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultTaskPositionVo": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TaskPositionVo"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultUserAuth": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UserAuth"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "ResultVoid": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "x-apifox-orders": [],
+            "properties": {},
+            "x-apifox-ignore-properties": []
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "data",
+          "code",
+          "msg"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "Satellite": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "satCode": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "satName": {
+            "type": "string"
+          },
+          "series": {
+            "type": "string"
+          },
+          "serviceAddress": {
+            "type": "string"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "satCode",
+          "code",
+          "satName",
+          "series",
+          "serviceAddress"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "SatTaskVo": {
+        "type": "object",
+        "properties": {
+          "satId": {
+            "type": "string"
+          },
+          "satName": {
+            "type": "string"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskVo"
+            }
+          }
+        },
+        "x-apifox-orders": [
+          "satId",
+          "satName",
+          "tasks"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "satId": {
+            "type": "string"
+          },
+          "testItemId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "startDate": {
+            "$ref": "#/components/schemas/LocalDate"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "satId",
+          "testItemId",
+          "name",
+          "startDate",
+          "duration"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "satId": {
+            "type": "string"
+          },
+          "testItemId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "startDate": {
+            "$ref": "#/components/schemas/LocalDate"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "predecessorTaskIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "$comment": "前置任务IDS"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "satId",
+          "testItemId",
+          "name",
+          "startDate",
+          "duration",
+          "predecessorTaskIds"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "SpecificationNode": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpecificationNode"
+            }
+          },
+          "isLeaf": {
+            "type": "boolean"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "key",
+          "name",
+          "children",
+          "isLeaf"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskPositionDto": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "moduleType": {
+            "$ref": "#/components/schemas/ModuleType"
+          },
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "x-apifox-orders": [
+          "taskId",
+          "moduleType",
+          "x",
+          "y"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskControlDto": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "satId": {
+            "type": "string"
+          },
+          "controlType": {
+            "$ref": "#/components/schemas/ExecutorControlTypeEnum"
+          }
+        },
+        "x-apifox-orders": [
+          "taskId",
+          "satId",
+          "controlType"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskPositionVo": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "moduleType": {
+            "$ref": "#/components/schemas/ModuleType"
+          },
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "x-apifox-orders": [
+          "taskId",
+          "moduleType",
+          "x",
+          "y"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskScheduleDto": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "$ref": "#/components/schemas/LocalDate"
+          }
+        },
+        "x-apifox-orders": [
+          "startDate"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "UserAuth": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "nickName": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "roleCode": {
+            "type": "string"
+          },
+          "createTime": {
+            "$ref": "#/components/schemas/LocalDateTime"
+          },
+          "token": {
+            "type": "string"
+          },
+          "commander": {
+            "type": "boolean"
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "userName",
+          "nickName",
+          "password",
+          "roleCode",
+          "createTime",
+          "token",
+          "commander"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskState": {
+        "type": "string",
+        "enum": [
+          "COMPLETED",
+          "PendingDispatch",
+          "PAUSED",
+          "RUNNING"
+        ],
+        "x-apifox-folder": ""
+      },
+      "TaskVo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "satId": {
+            "type": "string"
+          },
+          "testItemId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "startDate": {
+            "$ref": "#/components/schemas/LocalDate"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "state": {
+            "$ref": "#/components/schemas/TaskState"
+          },
+          "predecessorTasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PredecessorTask"
+            }
+          }
+        },
+        "x-apifox-orders": [
+          "id",
+          "satId",
+          "testItemId",
+          "name",
+          "startDate",
+          "duration",
+          "state",
+          "predecessorTasks"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      },
+      "TaskStateVo": {
+        "type": "object",
+        "properties": {
+          "taskState": {
+            "$ref": "#/components/schemas/TaskState"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventStatus"
+            }
+          }
+        },
+        "x-apifox-orders": [
+          "taskState",
+          "total",
+          "events"
+        ],
+        "x-apifox-ignore-properties": [],
+        "x-apifox-folder": ""
+      }
+    },
+    "responses": {},
+    "securitySchemes": {
+      "api-key": {
+        "type": "apiKey",
+        "name": "token",
+        "in": "header"
+      }
+    }
+  },
+  "servers": [],
+  "security": [
+    {
+      "api-key": [],
+      "x-apifox": {
+        "schemeGroups": [
+          {
+            "id": "yk1217A12mWCEARm3yOPi",
+            "schemeIds": [
+              "api-key"
+            ]
+          }
+        ],
+        "required": true,
+        "use": {
+          "id": "yk1217A12mWCEARm3yOPi",
+          "configs": {
+            "api-key": {
+              "authConfigs": {
+                "x-apifox": {
+                  "value": "{{apiKey}}"
+                }
+              }
+            }
+          }
+        },
+        "scopes": {
+          "yk1217A12mWCEARm3yOPi": {
+            "api-key": []
+          }
+        }
+      }
+    }
+  ]
+}

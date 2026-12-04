@@ -1,0 +1,39 @@
+{
+  "title": "Change the strategy (returns the impact)",
+  "request": {
+    "method": "PUT",
+    "path": "/api/strategy",
+    "body": {
+      "nodeOverdueDays": 3,
+      "taskBufferDays": 1,
+      "skipHolidays": true,
+      "workStart": "09:00",
+      "workEnd": "17:00"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "strategy": {
+        "nodeOverdueDays": 3,
+        "taskBufferDays": 1,
+        "skipHolidays": true,
+        "workStart": "09:00",
+        "workEnd": "17:00"
+      },
+      "impact": {
+        "newOvertime": [
+          "A-1",
+          "A-2",
+          "A-3",
+          "B-1",
+          "B-2",
+          "C-1"
+        ],
+        "blockingBefore": 0,
+        "blockingAfter": 0,
+        "needsRepublish": true
+      }
+    }
+  }
+}

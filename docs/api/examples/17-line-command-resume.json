@@ -1,0 +1,30 @@
+{
+  "title": "Continue a stopped line",
+  "request": {
+    "method": "POST",
+    "path": "/api/execution/lines/execution%3A2026-11-12%3AA-1/commands",
+    "body": {
+      "action": "resume"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "accepted": true,
+      "runId": "execution:2026-11-12:A-1",
+      "action": "resume",
+      "state": "running",
+      "allowedActions": [
+        "pause",
+        "end"
+      ],
+      "tasks": [
+        {
+          "id": "A-1",
+          "status": "running"
+        }
+      ],
+      "ackedAt": "2026-11-12T01:00:00.000Z"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Latest downstream report of a task",
+  "request": {
+    "method": "GET",
+    "path": "/api/feedback?taskId=A-1"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "source": "Downstream execution system",
+      "receivedAt": "2026-11-12T01:00:00.000Z",
+      "taskStatus": "running",
+      "stages": [
+        {
+          "id": "stage-1",
+          "name": "Preparation",
+          "status": "succeeded",
+          "detail": "",
+          "startedAt": null,
+          "finishedAt": null
+        },
+        {
+          "id": "stage-2",
+          "name": "Environment check",
+          "status": "succeeded",
+          "detail": "",
+          "startedAt": null,
+          "finishedAt": null
+        },
+        {
+          "id": "stage-3",
+          "name": "Equipment test",
+          "status": "running",
+          "detail": "",
+          "startedAt": null,
+          "finishedAt": null
+        },
+        {
+          "id": "stage-4",
+          "name": "Data capture",
+          "status": "not_started",
+          "detail": "",
+          "startedAt": null,
+          "finishedAt": null
+        },
+        {
+          "id": "stage-5",
+          "name": "Analysis",
+          "status": "not_started",
+          "detail": "",
+          "startedAt": null,
+          "finishedAt": null
+        },
+        {
+          "id": "stage-6",
+          "name": "Result review",
+          "status": "not_started",
+          "detail": "",
+          "startedAt": null,
+          "finishedAt": null
+        }
+      ]
+    }
+  }
+}

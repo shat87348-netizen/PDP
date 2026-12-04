@@ -1,0 +1,32 @@
+{
+  "title": "Calendar: time zone, holidays, default working hours",
+  "request": {
+    "method": "GET",
+    "path": "/api/calendar"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "timeZone": "Asia/Singapore",
+      "utcOffset": "+08:00",
+      "weekendDays": [
+        "Saturday",
+        "Sunday"
+      ],
+      "holidays": [
+        {
+          "date": "2026-12-25",
+          "name": "Public holiday"
+        },
+        {
+          "date": "2027-01-01",
+          "name": "Public holiday"
+        }
+      ],
+      "defaultWorkingHours": {
+        "start": "09:00",
+        "end": "18:00"
+      }
+    }
+  }
+}
